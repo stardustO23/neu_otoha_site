@@ -41,7 +41,8 @@ section + section { border-top: 1px solid var(--line); }
 #hero .icon { width: 104px; height: 104px; margin: 0 auto 24px; border-radius: 50%; overflow: hidden; background: var(--line); display: grid; place-items: center; }
 #hero .icon img { width: 100%; height: 100%; object-fit: cover; }
 #hero .icon span { font-family: var(--font-en); font-size: 40px; font-weight: 700; color: var(--muted); }
-#hero h1 { font-size: 34px; letter-spacing: 0.06em; }
+#hero h1 { font-size: 34px; letter-spacing: 0.06em; font-feature-settings: "palt"; } /* palt:小さい「ぅ」などの余白を詰める */
+#hero h1 .sk { font-style: normal; margin-left: -0.2em; } /* 小さい「ぅ」を前の文字に寄せる */
 #hero h1 span { display: block; font-family: var(--font-en); font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--muted); margin-top: 4px; }
 #hero .catch { margin-top: 24px; font-size: 20px; font-weight: 700; letter-spacing: 0.04em; }
 #hero .role { color: var(--muted); font-size: 14px; margin: 8px auto 32px; white-space: pre-line; }

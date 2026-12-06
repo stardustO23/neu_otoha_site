@@ -152,7 +152,7 @@ function renderHome() {
   const initial = esc(SITE.en.charAt(0));
   hero.innerHTML = `
     <div class="icon"><img src="${esc(SITE.icon)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${initial}'}))"></div>
-    <h1>${esc(SITE.name)}<span>${esc(SITE.en)}</span></h1>
+    <h1>${esc(SITE.name).replace(/([ぁぃぅぇぉっゃゅょゎ])/g, '<i class="sk">$1</i>')}<span>${esc(SITE.en)}</span></h1>
     <p class="catch">${esc(SITE.catch)}</p>
     <p class="role">${esc(SITE.role)}</p>
     <a class="btn" href="#request">ご依頼について</a>`;
@@ -205,9 +205,9 @@ function renderRequest() {
   if (!$("#contact-body")) return;
 
   $("#contact-body").innerHTML = `
-    <p>ご依頼は、依頼フォームからお送りください。<br>3日以内にご返信いたします(返信がない場合は、お手数ですが再度ご連絡ください)。</p>
+    <p>ご依頼・ご相談は、依頼フォーム・XのDM・メールのどれからでもお気軽にどうぞ。<br>依頼フォームなら、必要な内容をまとめてお送りいただけます。</p>
     <a class="btn btn-lg" href="${esc(SITE.form)}" target="_blank" rel="noopener">依頼フォームから申し込む</a>
-    <p class="contact-sub">ご相談のみ・ちょっとしたご質問は、XのDMやメールでお気軽にどうぞ。</p>
+    <p class="contact-sub">XのDM・メールでのご依頼も大歓迎です。<br>3日以内にご返信いたします(返信がない場合は、お手数ですが再度ご連絡ください)。</p>
     <div class="contact-btns">
       <a class="btn ghost" href="${esc(SITE.dm)}" target="_blank" rel="noopener">XでDMする</a>
       <a class="btn ghost" href="mailto:${esc(SITE.mail)}">メールで連絡</a>
