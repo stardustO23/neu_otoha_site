@@ -23,6 +23,11 @@ const SITE = {
     { label: "Instagram", url: "https://www.instagram.com/neuneu_otoha/" },
     { label: "foriio", url: "https://www.foriio.com/neuotoha" },
   ],
+  // フッターに出すショップなどのリンク
+  shops: [
+    { label: "BOOTH", sub: "ショップ", url: "https://neu-otoha.booth.pm/" },
+    { label: "欲しいものリスト", sub: "Amazon", url: "https://www.amazon.co.jp/hz/wishlist/ls/1R9MS13DVJ5GN" },
+  ],
   // フッターの「もっと知りたい方へ」に出すページ(false で非公開)
   pages: { music: true, photo: false, recipe: false },
   form: "https://forms.gle/SzxFAZSeJcvYujQe8", // 依頼フォーム(Googleフォーム)
