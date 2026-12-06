@@ -22,11 +22,8 @@ const SITE = {
     { label: "YouTube", url: "https://www.youtube.com/playlist?list=PL1thhCxnP183MOg1E4vPsFdn8zNoC7bDN" },
     { label: "Instagram", url: "https://www.instagram.com/neuneu_otoha/" },
     { label: "foriio", url: "https://www.foriio.com/neuotoha" },
-  ],
-  // フッターに出すショップなどのリンク
-  shops: [
-    { label: "BOOTH", sub: "ショップ", url: "https://neu-otoha.booth.pm/" },
-    { label: "欲しいものリスト", sub: "Amazon", url: "https://www.amazon.co.jp/hz/wishlist/ls/1R9MS13DVJ5GN" },
+    { label: "BOOTH", url: "https://neu-otoha.booth.pm/" },
+    { label: "欲しいものリスト", url: "https://www.amazon.co.jp/hz/wishlist/ls/1R9MS13DVJ5GN" },
   ],
   // フッターの「もっと知りたい方へ」に出すページ(false で非公開)
   pages: { music: true, photo: false, recipe: false },

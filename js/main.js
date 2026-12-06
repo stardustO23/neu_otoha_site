@@ -61,9 +61,7 @@ function renderChrome() {
           ${extras.map((x) => `<a href="${x.key}.html" ${cur(x.key)}>${x.label}<small>${x.sub}</small></a>`).join("")}
         </div>
       </div>` : "";
-    const shops = (SITE.shops || []).length ? `
-      <div class="shops">${SITE.shops.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}<small>${esc(s.sub)}</small></a>`).join("")}</div>` : "";
-    f.innerHTML = `${more}${shops}
+    f.innerHTML = `${more}
       <div class="sns">${SITE.sns.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}</div>
       <p class="copy">© ${new Date().getFullYear()} ${esc(SITE.name)}</p>`;
   }
