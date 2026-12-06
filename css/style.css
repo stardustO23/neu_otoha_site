@@ -43,8 +43,8 @@ section + section { border-top: 1px solid var(--line); }
 #hero .icon span { font-family: var(--font-en); font-size: 40px; font-weight: 700; color: var(--muted); }
 #hero h1 { font-size: 34px; letter-spacing: 0.06em; }
 #hero h1 span { display: block; font-family: var(--font-en); font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--muted); margin-top: 4px; }
-#hero .catch { margin-top: 20px; font-size: 17px; }
-#hero .role { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+#hero .catch { margin-top: 24px; font-size: 20px; font-weight: 700; letter-spacing: 0.04em; }
+#hero .role { color: var(--muted); font-size: 14px; margin: 8px auto 32px; white-space: pre-line; }
 
 /* ボタン */
 .btn { display: inline-block; padding: 12px 28px; border-radius: 999px; background: var(--text); color: #fff; font-size: 14px; font-weight: 700; transition: opacity 0.2s, transform 0.2s; }
@@ -80,7 +80,7 @@ button.btn { font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; 
 .camera h3 { font-size: 18px; margin-bottom: 10px; }
 .camera > p { font-size: 15px; }
 .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0 16px; }
-.figs .ph, .figs img { aspect-ratio: 16 / 9; border-radius: var(--radius); }
+.figs .ph, .figs img { height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); }
 .figs figcaption { font-size: 13px; color: var(--muted); padding-top: 6px; }
 .cam-note { font-size: 13px; color: var(--muted); }
 .plan .ex { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--accent); }
@@ -95,12 +95,27 @@ button.btn { font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; 
 .plan h3 { font-size: 16px; }
 .plan p { font-size: 13px; color: var(--muted); }
 .plan .price { font-family: var(--font-en); font-size: 20px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.points { list-style: none; display: grid; gap: 8px; margin: -12px 0 28px; }
+.points li { position: relative; padding: 14px 18px 14px 40px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border-radius: var(--radius); font-size: 14px; }
+.points li::before { content: "✓"; position: absolute; left: 16px; top: 14px; color: var(--accent); font-weight: 700; }
+.req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 36px; }
+.req-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.req-card h3 { font-size: 15px; margin-bottom: 10px; }
+.req-card ul { list-style: none; font-size: 14px; display: grid; gap: 6px; }
+.req-card li { position: relative; padding-left: 1.2em; line-height: 1.7; }
+.req-card li::before { content: "・"; position: absolute; left: 0; color: var(--accent); }
+.req-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+.notes-title { font-size: 14px; margin-bottom: 6px; }
 .notes { list-style: none; font-size: 14px; color: var(--muted); }
 .notes li::before { content: "・"; }
 
 /* Contact */
 #contact { text-align: center; }
-.contact-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+#contact-body > p:first-child { margin-bottom: 24px; }
+.btn-lg { padding: 16px 40px; font-size: 16px; }
+.contact-sub { margin-top: 36px; font-size: 13px; color: var(--muted); }
+.contact-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.contact-btns .btn { padding: 9px 22px; font-size: 13px; }
 
 /* フッター */
 #site-footer { border-top: 1px solid var(--line); padding: 56px 20px 32px; text-align: center; }
@@ -118,6 +133,7 @@ button.btn { font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; 
 .page-head h1 { font-family: var(--font-en); font-size: 32px; letter-spacing: 0.06em; }
 .page-head p { color: var(--muted); }
 .page-body { padding-bottom: 88px; }
+main + section { border-top: 1px solid var(--line); }
 
 /* Music */
 .songs { display: grid; gap: 20px; }
@@ -128,7 +144,7 @@ button.btn { font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; 
 .photos { columns: 3 260px; column-gap: 16px; }
 .photos figure { break-inside: avoid; margin-bottom: 16px; }
 .photos img, .photos .ph { border-radius: var(--radius); }
-.photos .ph { aspect-ratio: 4 / 3; }
+.photos .ph { height: auto; aspect-ratio: 4 / 3; }
 .photos figcaption { font-size: 12px; color: var(--muted); padding-top: 6px; }
 
 /* Recipe */
@@ -141,6 +157,18 @@ button.btn { font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; 
 .recipe h4 { font-size: 13px; color: var(--accent); margin: 12px 0 4px; }
 .recipe ul, .recipe ol { padding-left: 1.4em; font-size: 14px; }
 
+/* 動画のポップアップ再生 */
+.player { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(10, 10, 12, 0.85); animation: fade 0.2s ease; }
+.player-box { position: relative; width: min(1100px, 100%); }
+.player-frame { aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); overflow: hidden; }
+.player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.player-foot { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; color: #fff; font-size: 14px; }
+.player-foot a { color: rgba(255, 255, 255, 0.7); white-space: nowrap; }
+.player-foot a:hover { color: #fff; }
+.player-close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.15); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.player-close:hover { background: rgba(255, 255, 255, 0.3); }
+@keyframes fade { from { opacity: 0; } }
+
 /* スマホ */
 @media (max-width: 640px) {
   #site-header { padding: 14px 16px; }
@@ -150,4 +178,11 @@ button.btn { font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; 
   .about { grid-template-columns: 1fr; gap: 8px; }
   .plan { flex-direction: column; align-items: flex-start; gap: 6px; }
   .song { grid-template-columns: 1fr; gap: 10px; }
+  /* 実績・曲は2列 */
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .meta { padding-top: 8px; }
+  .meta h3 { font-size: 13px; }
+  .sub { font-size: 11px; line-height: 1.6; }
+  .filter { gap: 6px; }
+  .filter button { padding: 5px 12px; font-size: 12px; }
 }
