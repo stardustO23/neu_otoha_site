@@ -40,6 +40,7 @@ const PICKUP_COUNT = 6;
 // ---- 動画実績(上にあるものほど先に表示)----
 const WORKS = [
   { title: "POISON & SUGAR", sub: "音羽ねぅ feat. 重音テト", cat: "自作曲", nico: "sm46149383" },
+  { title: "Tiger", sub: "covered by 青井ぎっぺ", cat: "歌ってみた", youtube: "lYDierl2qCI" },
   { title: "ごめんなさい、でも人で居たい", sub: "ゆたそ feat. 初音ミク", cat: "楽曲MV", youtube: "d0J9UXiEIlg" },
   { title: "GLAMOROUS SKY", sub: "covered by 音蓮みずの", cat: "歌ってみた", youtube: "9OGjd8PsS6Y" },
   { title: "追憶 ～秋空と影法師～", sub: "れいびぃ☆", cat: "楽曲MV", youtube: "7DejePO-_3E" },
