@@ -29,6 +29,15 @@ img { display: block; max-width: 100%; }
 #site-header nav { display: flex; gap: 22px; font-family: var(--font-en); font-size: 14px; }
 #site-header nav a { color: var(--muted); transition: color 0.2s; }
 #site-header nav a:hover { color: var(--text); }
+/* 共有ボタン */
+.head-right { display: flex; align-items: center; gap: 18px; }
+.share { position: relative; }
+.share-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+.share-btn:hover, .share-btn[aria-expanded="true"] { color: var(--text); border-color: var(--text); }
+.share-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 160px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+.share-menu[hidden] { display: none; }
+.share-menu a, .share-menu button { display: block; width: 100%; padding: 9px 12px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 13px; color: var(--text); text-align: left; cursor: pointer; }
+.share-menu a:hover, .share-menu button:hover { background: var(--bg); }
 
 /* セクション */
 section { padding: 88px 0; }
@@ -186,4 +195,8 @@ main + section { border-top: 1px solid var(--line); }
   .sub { font-size: 11px; line-height: 1.6; }
   .filter { gap: 6px; }
   .filter button { padding: 5px 12px; font-size: 12px; }
+}
+@media (max-width: 640px) {
+  .head-right { gap: 12px; }
+  .share-btn { width: 30px; height: 30px; }
 }

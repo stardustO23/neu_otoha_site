@@ -31,6 +31,44 @@ function platform(w) {
 // 非公開ページに直接アクセスされたらトップへ
 if (SITE.pages[document.body.dataset.page] === false) location.replace("index.html");
 
+// 共有ボタン:スマホは端末の共有画面、PCは「Xでシェア/リンクをコピー」のメニュー
+const SITE_ORIGIN = "https://neu-otoha.com";
+function shareUrl() {
+  // ローカル確認時や pages.dev で開いていても、共有するURLは独自ドメインにそろえる
+  const path = location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "");
+  return SITE_ORIGIN + path;
+}
+function setupShare(root) {
+  const btn = root.querySelector(".share-btn");
+  const menu = root.querySelector(".share-menu");
+  const copy = root.querySelector(".share-copy");
+  const url = shareUrl();
+  const text = document.title;
+  root.querySelector(".share-x").href =
+    `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  const toggle = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); };
+
+  btn.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    const touch = matchMedia("(pointer: coarse)").matches;
+    if (touch && navigator.share) {
+      try { await navigator.share({ title: text, url }); } catch { /* キャンセル時は何もしない */ }
+      return;
+    }
+    toggle(menu.hidden);
+  });
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); } catch {
+      const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+    }
+    copy.textContent = "コピーしました";
+    setTimeout(() => { copy.textContent = "リンクをコピー"; toggle(false); }, 1200);
+  });
+  menu.addEventListener("click", (e) => e.stopPropagation());
+  document.addEventListener("click", () => toggle(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
+}
+
 // ヘッダー・フッター(全ページ共通)
 function renderChrome() {
   const page = document.body.dataset.page;
@@ -40,11 +78,23 @@ function renderChrome() {
     const base = $("#request") ? "" : "index.html";
     h.innerHTML = `
       <a class="logo" href="index.html">${esc(SITE.en)}</a>
-      <nav>
-        <a href="works.html">Works</a>
-        <a href="${base}#request">Request</a>
-        <a href="${base}#contact">Contact</a>
-      </nav>`;
+      <div class="head-right">
+        <nav>
+          <a href="works.html">Works</a>
+          <a href="${base}#request">Request</a>
+          <a href="${base}#contact">Contact</a>
+        </nav>
+        <div class="share">
+          <button class="share-btn" type="button" aria-label="このページを共有" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          </button>
+          <div class="share-menu" hidden>
+            <a class="share-x" target="_blank" rel="noopener">Xでシェア</a>
+            <button class="share-copy" type="button">リンクをコピー</button>
+          </div>
+        </div>
+      </div>`;
+    setupShare(h);
   }
   const f = $("#site-footer");
   if (f) {
